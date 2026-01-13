@@ -1,9 +1,11 @@
-// src/routes/Routers.js (or wherever your Routers component is)
+// src/routes/Routers.js
+
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+
 import Home from '../../pages/Home';
 import About from '../../pages/About';
-import Register from '../../pages/Register'; // This is your login page
+import Register from '../../pages/Register';
 import GenerateTT from '../../pages/GenerateTT';
 import OneHLPage from '../../pages/OneHL';
 import TwoHLPage from '../../pages/TwoHL';
@@ -11,33 +13,36 @@ import ThreeHLPage from '../../pages/ThreeHL';
 import FourHLPage from '../../pages/fourHL';
 import FiveHLPage from '../../pages/fiveHL';
 import AdminPanel from '../../pages/AdminPanel';
-import ProtectedRoute from '../ProtectedRoutes/ProtectedRoutes'; // IMPORT THE PROTECTED ROUTE COMPONENT
+
+import ProtectedRoute from '../ProtectedRoutes/ProtectedRoutes';
 
 const Routers = () => {
   return (
     <Routes>
-      {/* Public Routes - Accessible without login */}
-      <Route path='/' element={<Navigate to='/home' />} />
-      <Route path='/home' element={<Home />} />
-      <Route path='/register' element={<Register />} /> {/* Your login page should be public */}
 
-      {/* Protected Routes - Require login */}
+      {/* ================= PUBLIC ROUTES ================= */}
+      <Route path="/" element={<Home />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* ================= PROTECTED ROUTES ================= */}
       <Route
-        path='/about'
+        path="/about"
         element={
           <ProtectedRoute>
             <About />
           </ProtectedRoute>
         }
       />
+
       <Route
-        path='/timetable'
+        path="/timetable"
         element={
           <ProtectedRoute>
             <GenerateTT />
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/oneHL"
         element={
@@ -46,6 +51,7 @@ const Routers = () => {
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/twoHL"
         element={
@@ -54,6 +60,7 @@ const Routers = () => {
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/threeHL"
         element={
@@ -62,6 +69,7 @@ const Routers = () => {
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/fourHL"
         element={
@@ -70,6 +78,7 @@ const Routers = () => {
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/fiveHL"
         element={
@@ -78,6 +87,7 @@ const Routers = () => {
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/adminpanel"
         element={
@@ -86,6 +96,10 @@ const Routers = () => {
           </ProtectedRoute>
         }
       />
+
+      {/* ================= FALLBACK ================= */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+
     </Routes>
   );
 };

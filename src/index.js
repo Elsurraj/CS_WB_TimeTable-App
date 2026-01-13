@@ -1,22 +1,22 @@
-// src/index.jsx
+// src/index.js
 import React from 'react';
-import ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client'; // Updated for React 18+
 import './index.css';
-import App from './App'; // This App component is now the one above
+import App from './App';
 
-import { BrowserRouter as Router } from 'react-router-dom';
-import 'bootstrap/dist/css/bootstrap.css';
+import { HashRouter as Router } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css'; // ✅ FIXED: using .min.css to avoid build error
 import 'remixicon/fonts/remixicon.css';
 
-import { AuthProvider } from '../src/Context/AuthContext'; // Make sure this path is correct
+import { AuthProvider } from './Context/AuthContext'; // ✅ Fixed path (was '../src' — should be './')
 
-ReactDOM.render(
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
   <React.StrictMode>
     <Router>
       <AuthProvider>
-        <App /> {/* Your App component, now containing the session timeout logic */}
+        <App />
       </AuthProvider>
     </Router>
-  </React.StrictMode>,
-  document.getElementById('root')
+  </React.StrictMode>
 );

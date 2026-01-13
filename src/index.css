@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=RockRoll+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Istok+Web&display=swap');
+/* Google Fonts moved to HTML head for better build compatibility */
 *{
   margin: 0;
   padding: 0;
