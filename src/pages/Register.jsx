@@ -55,7 +55,10 @@ const Register = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const user = dataBase.find((user) => user.RegNo === regNo && user.password === password);
+    const normalizedRegNo = regNo.trim();
+    const user = dataBase.find(
+      (item) => item.RegNo === normalizedRegNo && item.password === password
+    );
 
     if (user) {
       // Successful login
@@ -80,58 +83,41 @@ const Register = () => {
   };
 
   return (
-    <section>
+    <section className="auth-section">
       <Container>
-        <Row>
-          <div className="account-page">
-            <div className="container">
-              <div className="row">
-                <div className="col-2 account">
-                  <img src={LoginImg} className="bg-image" alt="imag" />
-                </div>
-                <div className="col-2">
-                  <div className="form-container">
-                    <div className="form-btn">
-                      <span>Login</span>
-                      <hr id="Indicator" />
-                    </div>
-                    <form id="RegForm" onSubmit={handleSubmit}>
-                      <input
-                        type="text"
-                        placeholder="ID"
-                        value={regNo}
-                        onChange={(e) => setRegNo(e.target.value)}
-                        required
-                      />
-                      <input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                      />
-                      <div className="options-select">
-                        <select
+        <Row className="justify-content-center">
+          <div className="auth-layout">
+            <div className="auth-visual">
+              <img src={LoginImg} className="bg-image" alt="ATBU academic campus" />
+              <div className="auth-visual-overlay">
+                <span>ATBU Timetable Portal</span>
+                <h2>Plan your semester with confidence.</h2>
+              </div>
+            </div>
+            <div className="auth-card">
+              <div className="auth-card__header">
+                <span className="auth-card__icon"><i className="ri-user-line"></i></span>
+                <h1>Welcome back</h1>
+                <p>Sign in to access timetable services.</p>
+              </div>
+              <form className="auth-form" onSubmit={handleSubmit}>
+                <label htmlFor="regNo">Registration number</label>
+                <input id="regNo" type="text" placeholder="Enter your registration number" value={regNo} onChange={(e) => setRegNo(e.target.value)} required />
+                <label htmlFor="password">Password</label>
+                <input id="password" type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <label htmlFor="category">Category</label>
+                <select id="category"
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
                           required
                         >
-                          <option value="">Select Category</option>
+                          <option value="">Select category</option>
                           <option value="Student">Student</option>
                           <option value="Staff">Staff</option>
                         </select>
-                      </div>
-                      <div className="remember-me">
-                        <input type="checkbox" />
-                        <span>Remember Me</span>
-                      </div>
-                      <button type="submit" className="btnn">Login</button>
-                    </form>
-                    <br />
-                    {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
-                  </div>
-                </div>
-              </div>
+                {errorMessage && <p className="auth-error" role="alert">{errorMessage}</p>}
+                <button type="submit" className="auth-submit">Sign in <i className="ri-arrow-right-line"></i></button>
+              </form>
             </div>
           </div>
         </Row>

@@ -37,15 +37,15 @@ const LoginTimetable = () => {
                                             <option value='Data Science'>Data Science</option>
                                         </select>                                       
                                     
-                                    <div class="select-options">
-                                        <div class="select-options-col">
+                                    <div className="select-options">
+                                        <div className="select-options-col">
                                             <select>
                                                 <option value="">Semester</option>
                                                 <option value="1st">1st</option>
                                                 <option value="2nd">2nd</option>
                                             </select>
                                         </div>
-                                        <div class="select-options-col">
+                                        <div className="select-options-col">
                                         <select>
                                             <option value="">Sesion</option>
                                             <option value="1st">2018/2019</option>

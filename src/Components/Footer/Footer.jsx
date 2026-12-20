@@ -1,127 +1,46 @@
 import React from 'react'
-import { Container, Row, Col, ListGroup, ListGroupItem} from 'reactstrap'
+import { Container, Row, Col } from 'reactstrap'
+import { Link } from 'react-router-dom'
 
 import '../../styles/footer.css'
 
-const FooterQuickLinks =[
-    {
-        display: 'Home',
-        url: '#',
-    },
-    {
-        display: 'About US',
-        url: 'about',
-    },
-    {
-        display: 'Courses',
-        url: '#',
-    },
-    {
-        display: 'Pages',
-        url: '#',
-    },
-    
-]
-const FooterInfoLinks =[
-    {
-        display: 'Privacy Policy',
-        url: '#',
-    },
-    {
-        display: 'Membership',
-        url: '#',
-    },
-    {
-        display: 'Purchases Guide',
-        url: '#',
-    },
-    {
-        display: 'Terms of Services',
-        url: '#',
-    },
+const footerLinks = [
+  { display: 'Home', url: '/' },
+  { display: 'Timetable', url: '/timetable' },
+  { display: 'About ATBU', url: '/about' },
+  { display: 'Sign in', url: '/register' },
 ]
 
 const Footer = () => {
     
     return (
         <footer className='footer'>
-            <br/> <br/> <br/>
-            <Container>
-             <Row>
-              <Col lg='3'  >
-               <h2 className='d-flex align-items-center gap-1'>
-                <i className='ri-pantone-line'></i>ATBU Bauchi
-               </h2>
-               <div className='follow  align-items-center gap-2 '>
-                <p className='fw-bold mb-0'>Follow us on Social Media</p>
-                <span>
-                 {''}
-                 <a href='#'>
-                  <i className='ri-facebook-line'></i>
-                 </a>
-                </span>
-                <span>
-                 {''}
-                 <a href='#'>
-                  <i className='ri-instagram-line'></i>
-                 </a>
-                </span>
-                <span>
-                 {''}
-                 <a href='#'>
-                  <i className='ri-linkedin-line'></i>
-                 </a>
-                </span>
-                <span>
-                 {''}
-                 <a href='#'>
-                  <i className='ri-twitter-line'></i>
-                 </a>
-                </span>
-               </div>
+          <Container>
+            <Row className="footer__main">
+              <Col lg='5' md='6'>
+                <div className="footer__brand">
+                  <span className="footer__brand-icon"><i className='ri-pantone-line'></i></span>
+                  <div><strong>ATBU</strong><small>Timetable Portal</small></div>
+                </div>
+                <p className="footer__description">A simple academic schedule portal for Computer Science students of Abubakar Tafawa Balewa University.</p>
               </Col>
-
-              <Col lg='3'>
-              <h6 className='fw-bold'>Explore</h6>
-              <ListGroup className='link__list'>
-              {
-                  FooterQuickLinks.map((item, index) =>(
-                      <ListGroupItem key={index} className='border-0 ps-0 link__item'>
-                      <a href={item.url} >{item.display}</a>
-                      </ListGroupItem>
-                  ))
-              }
-              </ListGroup>
+              <Col lg='3' md='3' sm='6'>
+                <h6>Explore</h6>
+                <div className="footer__links">
+                  {footerLinks.map((item) => <Link key={item.display} to={item.url}>{item.display}</Link>)}
+                </div>
               </Col>
-
-              <Col lg='3'>
-               <h6 className='fw-bold'>Information</h6>
-              <ListGroup className='link__list'>
-              {
-                  FooterInfoLinks.map((item, index) =>(
-                      <ListGroupItem key={index} className='border-0 ps-0 link__item'>
-                      <a href={item.url} >{item.display}</a>
-                      </ListGroupItem>
-                  ))
-              }
-              </ListGroup>
+              <Col lg='4' md='3' sm='6'>
+                <h6>University</h6>
+                <p className="footer__contact"><i className="ri-map-pin-line"></i> Bauchi State, Nigeria</p>
+                <p className="footer__contact"><i className="ri-mail-line"></i> atbu@gmail.com</p>
               </Col>
-
-              <Col lg='3'>
-              <h6 className='fw-bold'>Get In Touch</h6>
-              <p>Address: Bauchi State Nigeria</p>
-              <p>Tel: +238060810846</p>
-              <p>Email: Atbu@gmail.com</p>
-              </Col>
-
-                <br/> <br/>
-                <br/> <br/>
-              
-                 <footer className="app-footer">
-                <p>&copy; {new Date().getFullYear()} ATBU Timetable System. Design & Developed by Suraj - All rights reserved.</p>
-                    </footer>              
-              </Row>
-            </Container>
+            </Row>
+            <div className="footer__bottom">
+              <p>&copy; {new Date().getFullYear()} ATBU Timetable System</p>
+              <p>Faculty of Computing</p>
+            </div>
+          </Container>
         </footer>
     )
 }

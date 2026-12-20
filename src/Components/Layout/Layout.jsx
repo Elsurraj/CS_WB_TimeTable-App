@@ -62,7 +62,12 @@ const Layout = () => { // Renamed 'layout' to 'App' for clarity, assuming this i
   return (
     <div>
       {/* Conditionally render the SessionTimeoutModal */}
-      {showTimeoutModal && <SessionTimeoutModal />}
+      {showTimeoutModal && (
+        <SessionTimeoutModal onStay={() => {
+          setLastActivity(Date.now());
+          setShowTimeoutModal(false);
+        }} />
+      )}
 
       <Header />
       <Routers />

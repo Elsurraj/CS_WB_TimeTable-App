@@ -11,7 +11,7 @@ const About = () => {
                 <Row>
     <div className="about-section">
     <div className="small-container">
-        <div class="row">
+        <div className="row">
             <Col className="col-3 header-color-style">
                 <h2> About Abubakar Tafawa Balewa University (ATBU), Bauchi</h2>
                 <p>               

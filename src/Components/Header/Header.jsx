@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Container } from 'reactstrap';
 import Logo from '../../assest/images/logo.jpg';
-import { Link } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../Context/AuthContext';
 
 import '../../styles/header.css';
 
@@ -22,54 +23,71 @@ const navLinks = [
 
 const Header = () => {
   const MenuRef = useRef(null);
-  const menuToggle = () =>
-    MenuRef.current.classList.toggle('active__menu');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const menuToggle = () => setMenuOpen((open) => !open);
+  const closeMenu = () => setMenuOpen(false);
+  const handleLogout = () => {
+    logout();
+    closeMenu();
+    navigate('/');
+  };
 
   return (
     <header className="header">
-      <Container>
+      <Container fluid="lg">
         <div className="navigation d-flex align-items-center justify-content-between">
-          
-          <div className="logo">
-            <img src={Logo} alt="logo" />
-          </div>
+          <Link className="logo" to="/" aria-label="ATBU Timetable home" onClick={closeMenu}>
+            <img src={Logo} alt="ATBU" />
+            <span>
+              <strong>ATBU</strong>
+              <small>Timetable Portal</small>
+            </span>
+          </Link>
 
-          <div className="nav d-flex align-items-center gap-5">
-            <div
-              className="nav__menu"
-              ref={MenuRef}
-              onClick={menuToggle}
-            >
+          <div className="nav d-flex align-items-center">
+            <div className={`nav__menu ${menuOpen ? 'active__menu' : ''}`} ref={MenuRef}>
+              <button className="nav__close" type="button" aria-label="Close menu" onClick={closeMenu}>
+                <i className="ri-close-line"></i>
+              </button>
               <ul className="nav__list">
                 {navLinks.map((item, index) => (
                   <li key={index} className="nav__item">
-                    <Link to={item.url}>
+                    <NavLink to={item.url} onClick={closeMenu} className={({ isActive }) => isActive ? 'active' : ''}>
                       {item.display}
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
+              <div className="nav__mobile-actions">
+                {isAuthenticated ? (
+                  <button type="button" onClick={handleLogout}><i className="ri-logout-box-r-line"></i> Logout</button>
+                ) : (
+                  <Link to="/register" onClick={closeMenu}><i className="ri-user-line"></i> Sign in</Link>
+                )}
+              </div>
             </div>
           </div>
 
           <div className="nav__right">
-            <p className="mb-0 d-flex align-items-center gap-2">
-              <span className="user">
-                <Link to="/register">
-                  <i className="ri-user-line"></i>
-                </Link>
-              </span>
-            </p>
+            {isAuthenticated ? (
+              <button className="header__logout" type="button" onClick={handleLogout}>
+                <i className="ri-logout-box-r-line"></i>
+                Logout
+              </button>
+            ) : (
+              <Link className="header__login" to="/register">
+                <i className="ri-user-line"></i>
+                Sign in
+              </Link>
+            )}
           </div>
 
-          <div className="mobile__menu">
-            <span>
-              <i
-                className="ri-menu-line"
-                onClick={menuToggle}
-              ></i>
-            </span>
-          </div>
+          <button className="mobile__menu" type="button" aria-label="Open menu" aria-expanded={menuOpen} onClick={menuToggle}>
+            <i className="ri-menu-line"></i>
+          </button>
 
         </div>
       </Container>

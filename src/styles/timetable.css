@@ -5,16 +5,15 @@
 }
 .heading{
     text-align: center;
-    text-transform: uppercase;
+    text-transform: uppercase !important;
     color: #777;
     margin-top: 35px;
 }
 .heading h1{
     font-size: 1.8rem;
 }
- span{
-    color: #59f7a8;
-}
+.heading span,
+.timetable span { color: #16785f; }
 .heading h2{
     text-transform: uppercase;
     margin-top: 7px;
@@ -107,3 +106,120 @@ td{
     font-size: 0.9rem;
     margin-top: 50px; /* Space between content and footer */
 }
+
+.auth-status-card {
+  width: min(520px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 42px;
+  border: 1px solid #e2ebe6;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(31,77,60,.11);
+}
+.auth-status-card__icon { display: grid; width: 52px; height: 52px; place-items: center; margin: 0 auto 18px; border-radius: 13px; background: #fff1f0; color: #b42318; font-size: 1.35rem; }
+.auth-status-card h1 { margin: 0; color: #18372b; font-size: 1.8rem; }
+.auth-status-card p { margin: 10px 0 6px; color: #66776f; }
+.auth-status-card small { color: #9a2d20; }
+.admin-section { min-height: calc(100vh - 78px); padding: 64px 0; background: #f4f8f6; }
+.admin-header { margin-bottom: 28px; }
+.admin-header span { color: #16785f; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.admin-header h1 { margin: 7px 0 0; color: #18372b; font-family: "Istok Web", sans-serif !important; }
+.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.admin-card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 118px;
+  padding: 22px;
+  border: 1px solid #e2ebe6;
+  border-radius: 14px;
+  background: #fff;
+  color: #18372b;
+  text-decoration: none;
+  box-shadow: 0 12px 35px rgba(31,77,60,.06);
+  transition: .2s ease;
+}
+.admin-card > i:first-child { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 11px; background: #eaf5f0; color: #16785f; font-size: 1.25rem; }
+.admin-card h2 { margin: 0; color: #18372b; font-size: 1.05rem; }
+.admin-card p { margin: 5px 0 0; color: #7a8981; font-size: .86rem; }
+.admin-card:not(.admin-card--disabled):hover { transform: translateY(-3px); border-color: #b6d2c6; color: #16785f; }
+.admin-card--disabled { cursor: default; }
+.admin-card__badge { padding: 5px 8px; border-radius: 20px; background: #eef2ef; color: #7a8981; font-size: .72rem; font-weight: 800; }
+@media only screen and (max-width: 768px) {
+  .admin-section { padding: 38px 0; }
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-card { min-height: 104px; }
+}
+
+.timetable-page { max-width: 1180px; }
+.timetable {
+  width: 100%;
+  margin: 28px 0;
+  padding: 28px;
+  border: 1px solid #dde7e1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(31,77,60,.07);
+  overflow-x: auto;
+}
+.heading { margin: 0 0 18px;   color: #18372b; }
+.heading h1 { color: #18372b; font-family: "Istok Web", sans-serif !important; font-size: 1.55rem; }
+.heading h2 { color: #526159; font-size: 1rem; }
+.heading h3 { color: #526159; font-size: .95rem; }
+.heading-2 { margin: 18px 0 10px; color: #526159; }
+.timetable table {
+  min-width: 720px;
+  margin: 12px 0 0;
+  border: 1px solid #dce6e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.timetable th, .timetable td { padding: 12px 10px; border: 1px solid #e2e9e5; }
+.timetable .bg-color th { background: #16785f; color: #fff; }
+.download-button-container { margin: 24px 0 60px; }
+.download-btn {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #16785f;
+  color: #fff;
+  font-weight: 800;
+}
+.download-btn:hover { background: #11684f; }
+.it-notice {
+  max-width: 760px;
+  margin: 28px auto 40px;
+  padding: 42px;
+  border: 1px solid #dce7e1;
+  border-radius: 16px;
+  background: #f8fbf9;
+  text-align: center;
+}
+.it-notice > span { display: grid; width: 54px; height: 54px; place-items: center; margin: 0 auto 16px; border-radius: 13px; background: #eaf5f0; color: #16785f; font-size: 1.35rem; }
+.it-notice h1 { color: #18372b; font-family: "Istok Web", sans-serif !important; font-size: 1.5rem; }
+.it-notice p { margin: 10px 0 0; color: #66776f; }
+.session-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10,35,25,.55);
+  backdrop-filter: blur(5px);
+}
+.session-modal {
+  width: min(440px, 100%);
+  padding: 34px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(7,36,25,.25);
+}
+.session-modal__icon { display: grid; width: 54px; height: 54px; place-items: center; margin: 0 auto 16px; border-radius: 50%; background: #fff3d6; color: #9a6700; font-size: 1.35rem; }
+.session-modal h3 { color: #18372b; font-size: 1.35rem; }
+.session-modal p { margin: 10px 0 20px; color: #66776f; }
+.session-modal button { height: 48px; padding: 0 18px; border: 0; border-radius: 9px; background: #16785f; color: #fff; font-weight: 800; }

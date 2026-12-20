@@ -29,3 +29,34 @@
 .app-footer{
     margin-top: 20px;
 }
+.footer {
+  margin-top: 0;
+  padding: 58px 0 20px;
+  background: #10291f;
+  color: #dce8e2;
+}
+.footer__main { padding-bottom: 38px; }
+.footer__brand { display: flex; align-items: center; gap: 11px; }
+.footer__brand-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 10px; background: #1b9475; color: #fff; }
+.footer__brand div { display: flex; flex-direction: column; }
+.footer__brand strong { color: #fff; line-height: 1; }
+.footer__brand small { margin-top: 5px; color: #9db3a7; }
+.footer__description { max-width: 430px; margin: 18px 0 0; color: #aebfb6; line-height: 1.7; }
+.footer h6 { margin-bottom: 16px; color: #fff; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.footer__links { display: flex; flex-direction: column; gap: 9px; }
+.footer__links a { color: #b9c9c1; text-decoration: none; }
+.footer__links a:hover { color: #78d1b5; }
+.footer__contact { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #b9c9c1; }
+.footer__contact i { color: #78d1b5; }
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.09);
+}
+.footer__bottom p { margin: 0; color: #859b91; font-size: 0.82rem; }
+@media only screen and (max-width: 768px) {
+  .footer { padding-top: 42px; }
+  .footer__main { gap: 28px; }
+  .footer__bottom { flex-direction: column; gap: 6px; }
+}

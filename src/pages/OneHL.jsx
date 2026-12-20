@@ -25,18 +25,18 @@ const TimeTable = () => {
     }
 
     return (
-        <div class="container">
-        <div class="row">
-           <div class="timetable" ref={timetableRef}>
-               <div class="heading">
+        <div className="container timetable-page">
+        <div className="row">
+           <div className="timetable" ref={timetableRef}>
+               <div className="heading">
                    <h1>Abubakar Tafawa <span>balewa</span> University <span>Bauchi</span></h1>
                    <h2>faculty of Computing</h2>
                    <h3>Department of <span>computer</span> Science <span>Timetable</span></h3>
                </div> <br />
-               <div class="100L">
-                        <div class="heading-2">
+               <div className="100L">
+                        <div className="heading-2">
                             <p>100Level</p>
-                            <p>Fisrt Semester</p>
+                            <p>First Semester</p>
                         </div>
                         <table>
                             <tr className='bold bg-color'>
@@ -75,7 +75,7 @@ const TimeTable = () => {
                                 <th>F004</th>
                             </tr>
                             <tr className='bold'>
-                                <th>Wednessday</th>
+                                <th>Wednesday</th>
                                 <th>GNS111</th>
                                 <th>ST111</th>
                                 <td>FREE</td>

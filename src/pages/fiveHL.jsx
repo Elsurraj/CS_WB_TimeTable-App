@@ -26,19 +26,19 @@ const TimeTable = () => {
     };
 
     return (
-        <div className="container">
+        <div className="container timetable-page">
             <div className="row">
                 {/* Assign the ref to the element containing your timetable content */}
                 <div className="timetable" ref={timetableRef}>
                     <div className="heading">
-                        <h1>Abubakar <span>Tafawa</span> University <span>Bauchi</span></h1>
+                        <h1>Abubakar Tafawa <span>Balewa</span> University <span>Bauchi</span></h1>
                         <h2>faculty of <span>Computing</span> </h2> 
                         <h3>Department of <span>computer</span> Science <span>Timetable</span></h3>
                     </div> <br />
                     <div className="500L">
                         <div className="heading-2">
                             <p>500Level</p>
-                            <p>Fisrt Semester</p>
+                            <p>First Semester</p>
                         </div>
                         <table>
                             <tr className='bold bg-color'>
@@ -70,7 +70,7 @@ const TimeTable = () => {
                                 <th></th>
                             </tr>
                             <tr className='bold'>
-                                <th>Wednessday</th>
+                                <th>Wednesday</th>
                                 <th>CS511</th>
                                 <th>CS512</th>
                                 <th>CS513</th>

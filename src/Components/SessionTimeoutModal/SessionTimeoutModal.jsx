@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../Context/AuthContext'; // Import useAuth to access the logout function
 
-const SessionTimeoutModal = () => {
+const SessionTimeoutModal = ({ onStay }) => {
   const navigate = useNavigate();
   const { logout } = useAuth(); // Get the logout function from the AuthContext
 
@@ -16,26 +16,18 @@ const SessionTimeoutModal = () => {
     return () => clearTimeout(timer); // Clear the timer if the component unmounts
   }, [navigate, logout]);
 
+  const handleStay = () => {
+    if (onStay) onStay();
+  };
+
   return (
-    <div style={{
-      position: 'fixed',
-      top: '50%',
-      left: '50%',
-      transform: 'translate(-50%, -50%)',
-      backgroundColor: 'rgba(89, 247, 168, 0.9)', // Orange background, more noticeable
-      color: 'white',
-      padding: '20px 30px',
-      borderRadius: '8px',
-      textAlign: 'center',
-      zIndex: 1000,
-      boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
-      fontSize: '1.2em',
-      maxWidth: '80%',
-    }}>
-      <h3>Session Timeout!</h3>
-      <p style={{color: '#121212'}}>For security reasons, your session has expired.
-       <br />   Please log in again.
-      </p>     
+    <div className="session-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="session-modal-title">
+      <div className="session-modal">
+        <span className="session-modal__icon"><i className="ri-time-line"></i></span>
+        <h3 id="session-modal-title">Your session is about to expire</h3>
+        <p>For security reasons, inactive sessions end automatically.</p>
+        <button type="button" onClick={handleStay}>Continue session</button>
+      </div>
     </div>
   );
 };
